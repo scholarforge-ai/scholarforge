@@ -1,6 +1,6 @@
 {
  "generated_by": "scripts/build_plugins.py --manifest",
- "server_version": "1.0.0",
+ "server_version": "1.0.1",
  "protocol": {
   "answers": {
    "2024-11-05": "2024-11-05",
@@ -30,7 +30,7 @@
      "description": "Local scientific publishing engine: research planning, verified sources, math checks, figures, Quarto/LaTeX typesetting.",
      "name": "scholarforge",
      "title": "ScholarForge",
-     "version": "1.0.0"
+     "version": "1.0.1"
     }
    },
    "tools": [

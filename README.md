@@ -5,8 +5,8 @@ and arXiv, formulas checked with SymPy, figures, and HTML, EPUB, PDF and print-r
 computer with Quarto and LuaLaTeX. ScholarForge reports what it could not verify; read and check a book before
 you publish it.
 
-Version 1.0.0. ScholarForge Pro: $20 a month, every feature, no page or project limits.
-[Subscribe](https://scholarforge-chi.vercel.app/pricing). Books you already have stay readable, buildable and exportable without a
+Version 1.0.1. ScholarForge Pro: $20 a month, every feature, no page or project limits.
+[Subscribe](https://www.scholarforge-ai.workers.dev/pricing). Books you already have stay readable, buildable and exportable without a
 subscription.
 
 ## Install
@@ -35,13 +35,13 @@ EPUB files.
 After the payment the website shows your license key once. Give it to the assistant in Claude Code or Codex
 ("activate my ScholarForge license SFK-..."). A key works on up to 3 devices.
 
-Manage or cancel the subscription: https://scholarforge-chi.vercel.app/manage. Lost your key or need help: https://scholarforge-chi.vercel.app/support or scholarforgesupport@gmail.com.
+Manage or cancel the subscription: https://www.scholarforge-ai.workers.dev/manage. Lost your key or need help: https://www.scholarforge-ai.workers.dev/support or scholarforgesupport@gmail.com.
 
 ## Privacy
 
 Book content stays on your computer. Scholarly databases (Crossref, OpenAlex, arXiv, Semantic Scholar, Open
 Library) receive bibliographic queries only. The license server receives your license key, a hashed device
-id and the app version. Details: https://scholarforge-chi.vercel.app/privacy.
+id and the app version. Details: https://www.scholarforge-ai.workers.dev/privacy.
 
 ## License
 

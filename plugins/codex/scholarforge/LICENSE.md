@@ -1,6 +1,6 @@
 # ScholarForge End User License Agreement
 
-Version 1.0.0. Seller: Anna Chukhmara ("we"). Contact: scholarforgesupport@gmail.com.
+Version 1.0.1. Seller: Anna Chukhmara ("we"). Contact: scholarforgesupport@gmail.com.
 
 By installing or using ScholarForge you agree to these terms. If you do not agree, do not install or use it.
 

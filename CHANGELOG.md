@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- New website address: https://www.scholarforge-ai.workers.dev (pricing, subscription management and support).
+  The old address forwards there.
+
 ## 1.0.0
 
 First release.
