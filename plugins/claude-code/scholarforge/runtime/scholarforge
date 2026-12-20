@@ -1,0 +1,85 @@
+#!/bin/sh
+# ScholarForge MCP entry point on macOS and Linux (Windows uses scholarforge.cmd).
+# stdout carries the MCP protocol: every message of this script goes to stderr.
+# First start: downloads a private Python (python.lock, checksum-verified), then hands over to proxy.py,
+# which answers the MCP handshake at once and prepares everything else in the background.
+set -eu
+
+HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+say() { printf '[scholarforge-bootstrap] %s\n' "$*" >&2; }
+
+if [ -n "${SCHOLARFORGE_RUNTIME_DIR:-}" ]; then ROOT="$SCHOLARFORGE_RUNTIME_DIR/runtime"
+elif [ -n "${CLAUDE_PLUGIN_DATA:-}" ]; then ROOT="$CLAUDE_PLUGIN_DATA/runtime"
+elif [ "$(uname -s)" = Darwin ]; then ROOT="$HOME/Library/Application Support/ScholarForge/runtime"
+else ROOT="${XDG_DATA_HOME:-$HOME/.local/share}/ScholarForge/runtime"
+fi
+
+if [ -n "${SCHOLARFORGE_PYTHON:-}" ]; then
+  exec "$SCHOLARFORGE_PYTHON" -I -X utf8 "$HERE/proxy.py" "$@"
+fi
+
+LOCKFILE="$HERE/python.lock"
+VERSION=$(awk '$1 == "version" { print $2 }' "$LOCKFILE")
+PY="$ROOT/python-$VERSION/bin/python3"
+
+fetch_python() {
+  case "$(uname -s)-$(uname -m)" in
+    Darwin-arm64) target=aarch64-apple-darwin ;;
+    Darwin-x86_64) target=x86_64-apple-darwin ;;
+    Linux-x86_64) target=x86_64-unknown-linux-gnu ;;
+    Linux-aarch64 | Linux-arm64) target=aarch64-unknown-linux-gnu ;;
+    *) say "unsupported system: $(uname -s) $(uname -m)"; return 1 ;;
+  esac
+  base=$(awk '$1 == "base" { print $2 }' "$LOCKFILE")
+  archive=$(awk -v t="$target" '$1 == t { print $2 }' "$LOCKFILE")
+  expected=$(awk -v t="$target" '$1 == t { print $3 }' "$LOCKFILE")
+  work="$ROOT/python-$VERSION.download"
+  rm -rf "$work"
+  mkdir -p "$work"
+  url="$base/$(printf '%s' "$archive" | sed 's/+/%2B/g')"
+  say "downloading Python $VERSION for ScholarForge (one-time, about 30 MB)"
+  if command -v curl >/dev/null 2>&1; then
+    curl -fsSL --retry 3 -o "$work/$archive" "$url"
+  elif command -v wget >/dev/null 2>&1; then
+    wget -q -O "$work/$archive" "$url"
+  else
+    say "neither curl nor wget is available"; return 1
+  fi
+  if command -v sha256sum >/dev/null 2>&1; then actual=$(sha256sum "$work/$archive" | awk '{ print $1 }')
+  else actual=$(shasum -a 256 "$work/$archive" | awk '{ print $1 }')
+  fi
+  if [ "$actual" != "$expected" ]; then
+    say "checksum mismatch for $archive: expected $expected, got $actual"; return 1
+  fi
+  tar -xzf "$work/$archive" -C "$work"
+  [ -x "$work/python/bin/python3" ] || { say "$archive did not contain python/bin/python3"; return 1; }
+  rm -rf "$ROOT/python-$VERSION"
+  mv "$work/python" "$ROOT/python-$VERSION"
+  rm -rf "$work"
+  "$PY" -c 'import sys' || { say "the downloaded Python does not start ($PY)"; return 1; }
+  say "Python $VERSION ready in $ROOT/python-$VERSION"
+}
+
+if [ ! -x "$PY" ]; then
+  mkdir -p "$ROOT"
+  # mkdir is atomic: the lock directory records its owner, so a lock left by a killed start is reclaimed
+  lock="$ROOT/.python-download.lock"
+  waited=0
+  until mkdir "$lock" 2>/dev/null; do
+    owner=$(cat "$lock/pid" 2>/dev/null || true)
+    if [ -n "$owner" ] && ! kill -0 "$owner" 2>/dev/null; then rm -rf "$lock"; continue; fi
+    waited=$((waited + 1))
+    if [ "$waited" -gt 900 ]; then say "another ScholarForge start is still downloading Python"; exit 1; fi
+    sleep 1
+  done
+  echo $$ > "$lock/pid"
+  status=0
+  if [ ! -x "$PY" ]; then fetch_python || status=$?; fi
+  rm -rf "$lock"
+  if [ "$status" -ne 0 ]; then
+    say "could not prepare Python. Check the internet connection (github.com must be reachable) and start the session again."
+    exit 1
+  fi
+fi
+
+exec "$PY" -I -X utf8 "$HERE/proxy.py" "$@"

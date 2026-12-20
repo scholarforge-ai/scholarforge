@@ -1,0 +1,29 @@
+{
+  "name": "scholarforge",
+  "displayName": "ScholarForge",
+  "version": "1.0.0",
+  "description": "Autonomous scientific publishing: research plans, verified sources, machine-checked mathematics, figures and print-ready books (HTML, EPUB, PDF, PDF/X-4) built locally with Quarto and LuaLaTeX. Nothing to install by hand: on first start it downloads its own Python, libraries, Quarto and TinyTeX into your user profile (about 1 GB, checksum-verified).",
+  "author": {
+    "name": "ScholarForge"
+  },
+  "license": "Proprietary",
+  "keywords": [
+    "science",
+    "textbook",
+    "monograph",
+    "latex",
+    "quarto",
+    "verification",
+    "publishing"
+  ],
+  "userConfig": {
+    "openalex_api_key": {
+      "type": "string",
+      "title": "OpenAlex API key (optional)",
+      "description": "Free key from openalex.org for higher bibliographic lookup limits.",
+      "sensitive": true
+    }
+  },
+  "homepage": "https://scholarforge-chi.vercel.app",
+  "repository": "https://github.com/scholarforge-ai/scholarforge"
+}

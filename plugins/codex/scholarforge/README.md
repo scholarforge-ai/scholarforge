@@ -1,0 +1,67 @@
+# ScholarForge for Codex
+
+ScholarForge is a Codex plugin for writing scientific books: textbooks, monographs, handbooks and lecture
+notes. The assistant in Codex does the research and the writing; ScholarForge plans the work, checks the
+sources against scholarly databases, checks formulas with SymPy, renders figures and builds HTML, EPUB, PDF and
+print-ready PDF on your computer with Quarto and LuaLaTeX. It reports what it could not verify; read and check a
+book before you publish it.
+
+It runs as a local MCP server in Codex.
+
+Version 1.0.0. Website: https://scholarforge-chi.vercel.app.
+
+## Install
+
+```
+codex plugin marketplace add scholarforge-ai/scholarforge
+codex plugin add scholarforge@scholarforge
+```
+
+The first start downloads what the plugin needs (below) and takes a few minutes; later starts take seconds.
+
+## Examples
+
+- "Write a graduate textbook on Bayesian statistics, about 120 pages, with worked examples and exercises."
+- "Continue my linear algebra book and build the PDF and EPUB."
+- "How reliable is my book? Show the verification report and fix the failed checks."
+
+## Subscription
+
+Writing and new projects need ScholarForge Pro ($20 a month, https://scholarforge-chi.vercel.app/pricing). Opening, reading, building and
+exporting books you already have never need a subscription. After the payment the website shows your license
+key once; give it to the assistant ("activate my ScholarForge license SFK-..."). Manage or cancel the
+subscription at https://scholarforge-chi.vercel.app/manage.
+
+## What the plugin runs, downloads and sends
+
+The plugin starts one local MCP server, `runtime/scholarforge` (`runtime/scholarforge.cmd` on Windows). Nothing
+has to be installed by hand and no administrator rights are needed. On the first start it downloads, into the
+plugin's data folder and your user profile (about 1 GB):
+
+- Python 3.13.18 from github.com/astral-sh/python-build-standalone, checked against the SHA-256 sums in
+  `runtime/python.lock`;
+- Python libraries from PyPI (pypi.org, files.pythonhosted.org) at the versions pinned in
+  `runtime/constraints.txt`; the ScholarForge package itself ships in `runtime/wheels`;
+- Quarto from github.com/quarto-dev/quarto-cli, checked against its release checksums;
+- TinyTeX (LuaLaTeX), installed by Quarto from GitHub; LaTeX packages a book needs are fetched from CTAN
+  mirrors during a PDF build;
+- epubcheck from github.com/w3c/epubcheck, only when Java 11 or later is installed.
+
+While you work it connects to:
+
+- api.crossref.org, api.openalex.org, export.arxiv.org, api.semanticscholar.org and openlibrary.org, with
+  bibliographic queries only (titles, authors, identifiers), to verify sources;
+- scholarforge-license.fly.dev, with your license key, a hashed device id and the app version, when you activate a key and
+  from time to time to renew the subscription.
+
+Book text, sources and files stay on your computer, in `Documents/ScholarForge` unless you choose another folder.
+
+## Settings
+
+One optional key, read from the environment Codex starts in: `SCHOLARFORGE_OPENALEX_API_KEY` (free from openalex.org) for higher lookup limits.
+
+## Privacy, terms and support
+
+Privacy policy: https://scholarforge-chi.vercel.app/privacy. Terms: https://scholarforge-chi.vercel.app/terms ([LICENSE.md](LICENSE.md)). Refunds: https://scholarforge-chi.vercel.app/refunds.
+Support: https://scholarforge-chi.vercel.app/support or scholarforgesupport@gmail.com. ScholarForge is sold by Anna Chukhmara; payments are processed by Paddle, the
+merchant of record.
