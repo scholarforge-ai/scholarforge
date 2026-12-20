@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.2
+
+- Windows: the first start no longer fails when the plugin's data folder is deeply nested (for example a long
+  user name or a Claude Code profile in a custom folder). The Python libraries then go to
+  `%LOCALAPPDATA%\ScholarForge\rt`.
+- Website address: https://scholarforge.scholarforge-ai.workers.dev. The previous addresses forward there.
+
 ## 1.0.1
 
 - New website address: https://www.scholarforge-ai.workers.dev (pricing, subscription management and support).

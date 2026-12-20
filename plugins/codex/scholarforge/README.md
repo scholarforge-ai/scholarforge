@@ -8,7 +8,7 @@ book before you publish it.
 
 It runs as a local MCP server in Codex.
 
-Version 1.0.1. Website: https://www.scholarforge-ai.workers.dev.
+Version 1.0.2. Website: https://scholarforge.scholarforge-ai.workers.dev.
 
 ## Install
 
@@ -27,10 +27,10 @@ The first start downloads what the plugin needs (below) and takes a few minutes;
 
 ## Subscription
 
-Writing and new projects need ScholarForge Pro ($20 a month, https://www.scholarforge-ai.workers.dev/pricing). Opening, reading, building and
+Writing and new projects need ScholarForge Pro ($20 a month, https://scholarforge.scholarforge-ai.workers.dev/pricing). Opening, reading, building and
 exporting books you already have never need a subscription. After the payment the website shows your license
 key once; give it to the assistant ("activate my ScholarForge license SFK-..."). Manage or cancel the
-subscription at https://www.scholarforge-ai.workers.dev/manage.
+subscription at https://scholarforge.scholarforge-ai.workers.dev/manage.
 
 ## What the plugin runs, downloads and sends
 
@@ -41,7 +41,8 @@ plugin's data folder and your user profile (about 1 GB):
 - Python 3.13.18 from github.com/astral-sh/python-build-standalone, checked against the SHA-256 sums in
   `runtime/python.lock`;
 - Python libraries from PyPI (pypi.org, files.pythonhosted.org) at the versions pinned in
-  `runtime/constraints.txt`; the ScholarForge package itself ships in `runtime/wheels`;
+  `runtime/constraints.txt`; the ScholarForge package itself ships in `runtime/wheels`. On Windows, if the
+  plugin's data folder is too deep for the 260-character path limit, they go to `%LOCALAPPDATA%\ScholarForge\rt`;
 - Quarto from github.com/quarto-dev/quarto-cli, checked against its release checksums;
 - TinyTeX (LuaLaTeX), installed by Quarto from GitHub; LaTeX packages a book needs are fetched from CTAN
   mirrors during a PDF build;
@@ -62,6 +63,6 @@ One optional key, read from the environment Codex starts in: `SCHOLARFORGE_OPENA
 
 ## Privacy, terms and support
 
-Privacy policy: https://www.scholarforge-ai.workers.dev/privacy. Terms: https://www.scholarforge-ai.workers.dev/terms ([LICENSE.md](LICENSE.md)). Refunds: https://www.scholarforge-ai.workers.dev/refunds.
-Support: https://www.scholarforge-ai.workers.dev/support or scholarforgesupport@gmail.com. ScholarForge is sold by Anna Chukhmara; payments are processed by Paddle, the
+Privacy policy: https://scholarforge.scholarforge-ai.workers.dev/privacy. Terms: https://scholarforge.scholarforge-ai.workers.dev/terms ([LICENSE.md](LICENSE.md)). Refunds: https://scholarforge.scholarforge-ai.workers.dev/refunds.
+Support: https://scholarforge.scholarforge-ai.workers.dev/support or scholarforgesupport@gmail.com. ScholarForge is sold by Anna Chukhmara; payments are processed by Paddle, the
 merchant of record.

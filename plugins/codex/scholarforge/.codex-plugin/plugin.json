@@ -1,6 +1,6 @@
 {
   "name": "scholarforge",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Autonomous scientific publishing: research plans, verified sources, machine-checked mathematics, figures and print-ready books built locally with Quarto and LuaLaTeX.",
   "author": {
     "name": "ScholarForge"
@@ -36,10 +36,10 @@
     "logo": "./assets/icon.png",
     "composerIcon": "./assets/icon.png",
     "brandColor": "#1F3A5F",
-    "websiteURL": "https://www.scholarforge-ai.workers.dev",
-    "privacyPolicyURL": "https://www.scholarforge-ai.workers.dev/privacy",
-    "termsOfServiceURL": "https://www.scholarforge-ai.workers.dev/terms"
+    "websiteURL": "https://scholarforge.scholarforge-ai.workers.dev",
+    "privacyPolicyURL": "https://scholarforge.scholarforge-ai.workers.dev/privacy",
+    "termsOfServiceURL": "https://scholarforge.scholarforge-ai.workers.dev/terms"
   },
-  "homepage": "https://www.scholarforge-ai.workers.dev",
+  "homepage": "https://scholarforge.scholarforge-ai.workers.dev",
   "repository": "https://github.com/scholarforge-ai/scholarforge"
 }

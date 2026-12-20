@@ -60,9 +60,48 @@ def runtime_root():
     return Path(os.environ.get("XDG_DATA_HOME") or (Path.home() / ".local" / "share")) / "ScholarForge" / "runtime"
 
 
-def venv_dir(root, version):
-    """One environment per plugin version and Python minor version (a new private Python gets a new one)."""
-    return root / ("venv-%s-py%d%d" % (version, sys.version_info[0], sys.version_info[1]))
+WIN_PATH_LIMIT = 259  # Windows' MAX_PATH (260) without the terminating NUL
+SITE_PACKAGES_DEPTH = 120  # room kept below site-packages: the deepest file pip writes there (a SciPy test .pyc) is 105
+
+
+def long_paths_enabled():
+    """Windows 10+ lifts the 260-character path limit for long-path-aware programs, Python among them, when
+    this registry value is 1. It is 0 by default, and changing it needs administrator rights."""
+    try:
+        import winreg
+
+        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r"SYSTEM\CurrentControlSet\Control\FileSystem") as key:
+            return winreg.QueryValueEx(key, "LongPathsEnabled")[0] == 1
+    except (ImportError, OSError):
+        return False
+
+
+def hits_path_limit(venv, windows=None, long_paths=None):
+    """True on Windows without long paths when a file pip writes below this environment's site-packages may pass
+    the 260-character limit."""
+    if not (os.name == "nt" if windows is None else windows):
+        return False
+    if len(str(venv / "Lib" / "site-packages")) + 1 + SITE_PACKAGES_DEPTH <= WIN_PATH_LIMIT:
+        return False
+    return not (long_paths_enabled() if long_paths is None else long_paths)
+
+
+def venv_dir(root, version, windows=None, long_paths=None):
+    """One environment per plugin version and Python minor version (a new private Python gets a new one).
+
+    On Windows without long paths pip fails half-way once a file's path passes 260 characters. When the
+    environment's site-packages would leave less than SITE_PACKAGES_DEPTH characters (a deeply nested plugin
+    data folder), the environment goes to a short folder under %LOCALAPPDATA% instead, one per original location.
+    The private Python stays in ``root``: unpacking it needs 119 characters below it, 22 fewer than this environment.
+    """
+    venv = root / ("venv-%s-py%d%d" % (version, sys.version_info[0], sys.version_info[1]))
+    if not hits_path_limit(venv, windows, long_paths):
+        return venv
+    import hashlib
+
+    base = Path(os.environ.get("LOCALAPPDATA") or (Path.home() / "AppData" / "Local"))
+    tag = hashlib.sha256(str(root).lower().encode("utf-8")).hexdigest()[:8]
+    return base / "ScholarForge" / "rt" / tag / venv.name
 
 
 def venv_python(venv):
@@ -212,6 +251,9 @@ def ensure_runtime(force=False):
         if not force and ready():  # another launcher finished while we waited
             return venv_python(venv)
         had_install = marker.exists()
+        if venv.parent != root:
+            log("the plugin's data folder is too deep for Windows' 260-character path limit, so the Python "
+                "libraries go to a shorter folder")
         log("preparing the ScholarForge runtime in " + str(venv) + " (one-time, a few minutes)")
         if not venv_python(venv).exists() and not venv_support():
             raise SystemExit("[scholarforge-launcher] this Python cannot create virtual environments (the "
@@ -264,6 +306,10 @@ def main(argv):
             hint = (" This copy of the plugin has no bundled wheel, so ScholarForge was requested from PyPI;"
                     " if that version is not published there, install a plugin build made with"
                     " 'scripts/build_plugins.py --wheel'.")
+        venv = venv_dir(runtime_root(), plugin_version())
+        if hits_path_limit(venv):
+            hint += (" The folder " + str(venv) + " may be too deep for Windows' 260-character path limit, and long"
+                     " paths are turned off in Windows (turning them on needs an administrator).")
         log("installation failed (exit code %s). Check your internet connection and run "
             "'python launcher.py --setup' in a terminal to see the full output." % exc.returncode + hint)
         return 1
