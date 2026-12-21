@@ -1,6 +1,6 @@
 ---
 name: scholarforge-setup
-description: Install, repair or diagnose ScholarForge (Python runtime, Quarto, TinyTeX/LuaLaTeX, epubcheck, license). Use when ScholarForge tools are unavailable, fail to start, report that they are still getting ready, or the user asks to set up ScholarForge.
+description: Install, update, repair or diagnose ScholarForge (Python runtime, Quarto, TinyTeX/LuaLaTeX, epubcheck, license). Use when ScholarForge tools are unavailable, fail to start, report that they are still getting ready, or the user asks to set up or update ScholarForge.
 ---
 
 # ScholarForge setup
@@ -36,6 +36,19 @@ What to do:
 If the server does not start at all (the client reports a failed MCP server), the private Python could not be
 downloaded: check that github.com is reachable, then reconnect (Claude Code: `/mcp`; Codex: a new session).
 The start-up log lines begin with `[scholarforge-bootstrap]` or `[scholarforge-launcher]`.
+
+## Update
+
+A new version comes through the client's own commands, in a terminal. Run both: the first one fetches the list of
+versions, and without it the second finds nothing new.
+
+- Claude Code: `claude plugin marketplace update scholarforge`, then
+  `claude plugin update scholarforge@scholarforge`. Or the user runs `/plugin`, opens the Marketplaces tab, selects
+  scholarforge and chooses Update marketplace; auto-update is turned on in the same menu.
+- Codex: `codex plugin marketplace upgrade scholarforge`, then `codex plugin add scholarforge@scholarforge`.
+
+Then the client has to be restarted. The first start of the new version downloads its libraries (a few minutes);
+license, books and settings stay, and the libraries of the version before are deleted by themselves.
 
 ## Subscription
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.4
+
+- An update no longer leaves the Python libraries of earlier versions on your disk (about 450 MB for each version).
+  They are deleted once the new version runs. Your books and settings are kept in other folders and stay as they are.
+- Figures and covers no longer leave their working files in the computer's temporary folder.
+- The README and the install page say how to update.
+
 ## 1.0.3
 
 - A book you ask for before you have a license key is no longer refused with an error: the request is saved on

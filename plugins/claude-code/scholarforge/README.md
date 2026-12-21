@@ -8,7 +8,7 @@ book before you publish it.
 
 It runs as a local MCP server, so it works in Claude Code (in the terminal, the IDE extensions and the Code tab of the Claude desktop app), not in the claude.ai chat.
 
-Version 1.0.3. Website: https://scholarforge.scholarforge-ai.workers.dev.
+Version 1.0.4. Website: https://scholarforge.scholarforge-ai.workers.dev.
 
 ## Install
 
@@ -17,6 +17,20 @@ Version 1.0.3. Website: https://scholarforge.scholarforge-ai.workers.dev.
 ```
 
 In Claude Code 2.1.275 or later, which fetches the plugin with Git: Git has to be installed. The first start downloads what the plugin needs (below) and takes a few minutes; later starts take seconds.
+
+## Update
+
+In a terminal:
+
+```
+claude plugin marketplace update scholarforge
+claude plugin update scholarforge@scholarforge
+```
+
+Without a terminal: run `/plugin` in Claude Code, open the Marketplaces tab, select scholarforge and choose Update marketplace. The same menu turns on auto-update, so that new versions arrive by themselves.
+
+Then restart Claude Code. The first start of a new version takes a few minutes again, because it downloads its own
+libraries; those of the version before are deleted. Your license, your books and your settings stay.
 
 ## Examples
 

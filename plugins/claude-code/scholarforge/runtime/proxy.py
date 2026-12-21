@@ -39,6 +39,7 @@ PROXY_ID = "scholarforge-proxy-"
 METHOD_NOT_FOUND = -32601
 INTERNAL_ERROR = -32603
 HANDSHAKE_TIMEOUT = 600.0
+TIDY_DELAY = 30.0  # seconds between the server's start and the tidying: the first tool calls get the disk first
 
 
 def wait_seconds() -> float:
@@ -88,10 +89,11 @@ def start_real_server(status) -> subprocess.Popen:
 
 
 class Proxy:
-    def __init__(self, manifest: dict, out, start_server=start_real_server, wait: float | None = None):
+    def __init__(self, manifest: dict, out, start_server=start_real_server, wait: float | None = None, tidy=None):
         self.manifest = manifest
         self.out = out
         self.start_server = start_server
+        self.tidy = tidy  # called once, TIDY_DELAY after the first successful start of the server
         self.wait = wait_seconds() if wait is None else wait
         self.lock = threading.RLock()
         self.cv = threading.Condition(self.lock)
@@ -280,6 +282,11 @@ class Proxy:
                 self.send_server(raw)
             self.held.clear()
             self.cv.notify_all()
+            tidy, self.tidy = self.tidy, None
+        if tidy is not None:
+            timer = threading.Timer(TIDY_DELAY, tidy)
+            timer.daemon = True  # never keeps a closed session alive
+            timer.start()
 
     def _pump(self, server: subprocess.Popen) -> None:
         assert server.stdout is not None
@@ -360,7 +367,7 @@ def main(argv: list[str]) -> int:
     except (OSError, ValueError, KeyError):
         launcher.log("manifest.json is missing: starting the server directly (no instant handshake)")
         return launcher.main(argv)
-    return Proxy(manifest, sys.stdout.buffer).run(sys.stdin.buffer)
+    return Proxy(manifest, sys.stdout.buffer, tidy=launcher.remove_old_environments).run(sys.stdin.buffer)
 
 
 if __name__ == "__main__":

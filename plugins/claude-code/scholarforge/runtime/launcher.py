@@ -16,6 +16,8 @@ stdout is reserved for the MCP protocol: all messages go to stderr.
 
 import json
 import os
+import re
+import shutil
 import subprocess
 import sys
 import time
@@ -95,13 +97,15 @@ def venv_dir(root, version, windows=None, long_paths=None):
     The private Python stays in ``root``: unpacking it needs 119 characters below it, 22 fewer than this environment.
     """
     venv = root / ("venv-%s-py%d%d" % (version, sys.version_info[0], sys.version_info[1]))
-    if not hits_path_limit(venv, windows, long_paths):
-        return venv
+    return short_root(root) / venv.name if hits_path_limit(venv, windows, long_paths) else venv
+
+
+def short_root(root):
+    """The short folder on Windows that stands in for a runtime folder which is too deep (see venv_dir)."""
     import hashlib
 
     base = Path(os.environ.get("LOCALAPPDATA") or (Path.home() / "AppData" / "Local"))
-    tag = hashlib.sha256(str(root).lower().encode("utf-8")).hexdigest()[:8]
-    return base / "ScholarForge" / "rt" / tag / venv.name
+    return base / "ScholarForge" / "rt" / hashlib.sha256(str(root).lower().encode("utf-8")).hexdigest()[:8]
 
 
 def venv_python(venv):
@@ -287,6 +291,89 @@ def ensure_runtime(force=False):
             lock.unlink()
         except OSError:
             pass
+
+
+def version_of(name):
+    """(1, 0, 2) for "1.0.2", "venv-1.0.2-py313" and "old-1.0.2-py313"; None for every other name."""
+    found = re.fullmatch(r"(?:venv-|old-)?(\d+(?:\.\d+)+)(?:-py\d+)?", name)
+    return tuple(int(part) for part in found.group(1).split(".")) if found else None
+
+
+def in_use(venv):
+    """True while a program runs from this environment, and also when that cannot be found out.
+
+    Windows lets a folder be renamed under a running program, but not the program's own file be opened for writing.
+    macOS and Linux refuse neither, so there the command lines of all processes are searched. A framework Python on
+    macOS (SCHOLARFORGE_PYTHON; the private one is not) puts its own path there, and nothing can be found out.
+    """
+    if os.name == "nt":
+        for name in ("python.exe", "pythonw.exe"):  # every command of the environment runs through one of them
+            try:
+                with open(venv / "Scripts" / name, "r+b"):
+                    pass
+            except FileNotFoundError:
+                pass
+            except OSError:
+                return True
+        return False
+    import sysconfig
+
+    if sysconfig.get_config_var("PYTHONFRAMEWORK"):
+        return True
+    try:
+        ps = subprocess.run(["ps", "-A", "-ww", "-o", "args="], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                            stderr=subprocess.DEVNULL, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return True
+    return ps.returncode != 0 or ("/%s/%s/bin/" % (venv.parent.name, venv.name)).encode("utf-8") in ps.stdout
+
+
+def remove_old_environments():
+    """Delete the environments of earlier plugin versions (about 450 MB each) and return their names.
+
+    The proxy calls this some time after this version's server has started, so a failed update never costs the
+    working installation. An environment that another session still runs from stays until a later start. Each folder
+    is first renamed, which takes no time: whatever interrupts the deletion, no half-deleted environment is ever
+    started, and the rest goes at the next start. The new name is shorter, so no path outgrows Windows' limit.
+    """
+    root, current = runtime_root(), version_of(plugin_version())
+    lock = root / ".install.lock"
+    places = [root, short_root(root)] if os.name == "nt" else [root]
+    removed = []
+    try:
+        acquire_lock(lock, 0)
+    except (OSError, SystemExit):
+        return removed  # something is being installed: not now
+    try:
+        for venv in [path for place in places for path in sorted(place.glob("venv-*"))]:
+            version = version_of(venv.name)
+            if (version is None or current is None or version >= current or venv.is_symlink()
+                    or not (venv / "pyvenv.cfg").is_file() or in_use(venv)):
+                continue
+            old = venv.with_name("old-" + venv.name[len("venv-"):])
+            shutil.rmtree(old, ignore_errors=True)
+            try:
+                venv.rename(old)
+            except OSError:
+                continue
+            removed.append(venv.name)
+    finally:
+        try:
+            lock.unlink()
+        except OSError:
+            pass
+    for place in places:
+        for old in place.glob("old-*"):
+            if version_of(old.name) and not old.is_symlink():
+                shutil.rmtree(old, ignore_errors=True)
+    if places[1:]:
+        try:
+            places[1].rmdir()  # only when nothing is left in it
+        except OSError:
+            pass
+    if removed:
+        log("removed the libraries of earlier versions: " + ", ".join(removed))
+    return removed
 
 
 def main(argv):

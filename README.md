@@ -5,7 +5,7 @@ and arXiv, formulas checked with SymPy, figures, and HTML, EPUB, PDF and print-r
 computer with Quarto and LuaLaTeX. ScholarForge reports what it could not verify; read and check a book before
 you publish it.
 
-Version 1.0.3. ScholarForge Pro: $20 a month, every feature, no page or project limits.
+Version 1.0.4. ScholarForge Pro: $20 a month, every feature, no page or project limits.
 [Subscribe](https://scholarforge.scholarforge-ai.workers.dev/pricing). Books you already have stay readable, buildable and exportable without a
 subscription.
 
@@ -34,6 +34,29 @@ Nothing else has to be installed by hand. On the first start the plugin download
 libraries; Quarto and TinyTeX follow once your license key is active, or when a book you already have is built.
 Everything goes into your user profile (about 1 GB in all, checksum-verified, no administrator rights). The first
 start takes a few minutes, later starts take seconds. Java 11 or later is needed only to validate EPUB files.
+
+## Update
+
+Claude Code, in a terminal:
+
+```
+claude plugin marketplace update scholarforge
+claude plugin update scholarforge@scholarforge
+```
+
+Without a terminal: run `/plugin` in Claude Code, open the Marketplaces tab, select scholarforge and choose Update
+marketplace. The same menu turns on auto-update, so that new versions arrive by themselves.
+
+Codex:
+
+```
+codex plugin marketplace upgrade scholarforge
+codex plugin add scholarforge@scholarforge
+```
+
+Then restart Claude Code or Codex. The first start of a new version takes a few minutes again, because it downloads
+its own libraries; those of the version before are deleted. Your license, your books and your settings stay.
+[CHANGELOG.md](CHANGELOG.md) says what is new.
 
 ## Activate your subscription
 

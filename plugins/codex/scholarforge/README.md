@@ -8,7 +8,7 @@ book before you publish it.
 
 It runs as a local MCP server in Codex.
 
-Version 1.0.3. Website: https://scholarforge.scholarforge-ai.workers.dev.
+Version 1.0.4. Website: https://scholarforge.scholarforge-ai.workers.dev.
 
 ## Install
 
@@ -18,6 +18,16 @@ codex plugin add scholarforge@scholarforge
 ```
 
 The first start downloads what the plugin needs (below) and takes a few minutes; later starts take seconds.
+
+## Update
+
+```
+codex plugin marketplace upgrade scholarforge
+codex plugin add scholarforge@scholarforge
+```
+
+Then restart Codex. The first start of a new version takes a few minutes again, because it downloads its own
+libraries; those of the version before are deleted. Your license, your books and your settings stay.
 
 ## Examples
 
