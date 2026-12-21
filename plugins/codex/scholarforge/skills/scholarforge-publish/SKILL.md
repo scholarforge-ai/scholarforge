@@ -9,10 +9,10 @@ description: Build, export and preflight a ScholarForge book — HTML, EPUB 3, P
   `7x10in`, `a4`, `b5`, or `170x240mm`), `bleed_mm` (3.175 = 0.125 in), `binding` (perfect, case, saddle, coil),
   `paper` (`kdp-white`, `kdp-cream`, `offset-80gsm`, … or `custom` with `ppi` / `page_thickness_mm` from the
   printer), `color` (`bw` or `color`), `pdfx` (true), `icc_profile` (`auto` = FOGRA39 from TeX, or a file the
-  printer supplied), `margins`, `font_size_pt`, `chapter_start` (`right`: chapters open on a right-hand page and
-  blank pages are added; `any`: no blank pages; `auto`: `any` for short books), `cover` (background,
-  text_color, back_text…). Change layout only this way: never write layout commands into the text and never edit
-  the built files.
+  printer supplied), `margins`, `font_size_pt` (10.5; the other PDF has `fontsize` in `build_settings`),
+  `chapter_start` (`right`: chapters open on a right-hand page and blank pages are added; `any`: no blank pages;
+  `auto`: `any` for short books), `cover` (background, text_color, back_text…). Change layout only this way: never
+  write layout commands into the text and never edit the built files.
 - `build_book(project_id, formats=[...])` rebuilds everything from the stored sources; it never asks you to rewrite
   text. Formats: html, epub, pdf, print, latex, quarto. It can take several minutes (LaTeX packages are installed
   automatically the first time).

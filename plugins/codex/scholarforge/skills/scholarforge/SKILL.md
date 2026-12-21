@@ -19,10 +19,35 @@ typesets the book (HTML, EPUB, PDF, print PDF). It never calls a language model 
    minute, or fail, follow the `scholarforge-setup` skill.
 2. New book: call `create_project` with `topic` and the user's request verbatim in `request`; pass any options the
    user stated (language, level, audience, depth, target_pages, formats, required_topics, elements...). Do not
-   invent constraints the user did not ask for; ScholarForge chooses sensible defaults. Ask the user once for the
+   invent constraints the user did not ask for; ScholarForge chooses sensible defaults. The answer names the
+   `formats` that will be built: the print edition (`print`) is among them when the request asks for a printed
+   book, and the length is then planned for the printed page; tell the user in one line. Ask the user once for the
    author name(s) for the title page and pass them in `authors`; if they give none, leave it out (the book then
    has no author line; never invent a name).
 3. Existing book: `list_projects`, then `resume_project(project_id)` at the start of every new session.
+
+## Without a subscription
+
+Writing needs ScholarForge Pro; reading, building and exporting books that already exist does not. While no
+subscription is active, `create_project`, `plan_work` and `next_task` answer `waiting_for_subscription`. That is a
+pause, not a failure: the request is saved, and the one thing missing is the license key.
+
+1. Pass the answer on in a few short sentences, in the user's language: the request is saved, what the
+   subscription covers, the price, the steps with their links, the sample book. Say that subscribing is their
+   decision. Leave questions about the book (length, audience, author) for after the activation, and end by asking
+   whether they have a key.
+2. When the user gives a key, call `activate_license`. It returns the saved request: call `create_project` with
+   those arguments and start, without asking for the request again.
+3. The user installed ScholarForge to write books, so a request for a book is a request for ScholarForge, whether
+   they named it or not. The next step is theirs: to give a key, or to leave the request saved. A book you write
+   without ScholarForge is a different request. It is theirs to make, so do not bring it up as an option or a
+   recommendation, and do not start one. If they ask for it, help as you would without this plugin. If they ask
+   what else is possible, answer honestly and leave the choice to them: one month can be paid for and canceled,
+   and the books written in it stay readable and exportable; the request can stay saved; and you can write
+   without ScholarForge, then without its source checks, verification report and print checks.
+4. Asked whether ScholarForge can write without a key, say plainly that it cannot, and what works without one:
+   reading, building and exporting existing books, and the sample book. The request stays saved. Do not look for a
+   way around the check.
 
 ## Saving tokens: one worker agent per task
 
@@ -77,6 +102,7 @@ Near the end you get a `write.preface` task: the preface for readers (who the bo
 what to know beforehand, how to read it), not a summary of the plan. It is stored and reused by every build.
 
 Status values: `engine_busy` (call `next_task` again), `waiting_for_user` (an approval is needed — ask the user),
+`waiting_for_subscription` (see "Without a subscription"),
 `ready_to_build` (call `build_book`), `complete`.
 
 Work in long uninterrupted runs: after each accepted task immediately request the next one. Report progress to the

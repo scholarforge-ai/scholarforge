@@ -8,7 +8,7 @@ book before you publish it.
 
 It runs as a local MCP server in Codex.
 
-Version 1.0.2. Website: https://scholarforge.scholarforge-ai.workers.dev.
+Version 1.0.3. Website: https://scholarforge.scholarforge-ai.workers.dev.
 
 ## Install
 
@@ -29,20 +29,24 @@ The first start downloads what the plugin needs (below) and takes a few minutes;
 
 Writing and new projects need ScholarForge Pro ($20 a month, https://scholarforge.scholarforge-ai.workers.dev/pricing). Opening, reading, building and
 exporting books you already have never need a subscription. After the payment the website shows your license
-key once; give it to the assistant ("activate my ScholarForge license SFK-..."). Manage or cancel the
-subscription at https://scholarforge.scholarforge-ai.workers.dev/manage.
+key once; give it to the assistant ("activate my ScholarForge license SFK-..."). A book you ask for before that
+is saved as a request on your computer and starts after the activation. Manage or cancel the subscription at
+https://scholarforge.scholarforge-ai.workers.dev/manage.
 
 ## What the plugin runs, downloads and sends
 
 The plugin starts one local MCP server, `runtime/scholarforge` (`runtime/scholarforge.cmd` on Windows). Nothing
-has to be installed by hand and no administrator rights are needed. On the first start it downloads, into the
-plugin's data folder and your user profile (about 1 GB):
+has to be installed by hand and no administrator rights are needed. It downloads about 1 GB in all into the
+plugin's data folder and your user profile. On the first start:
 
 - Python 3.13.18 from github.com/astral-sh/python-build-standalone, checked against the SHA-256 sums in
   `runtime/python.lock`;
 - Python libraries from PyPI (pypi.org, files.pythonhosted.org) at the versions pinned in
   `runtime/constraints.txt`; the ScholarForge package itself ships in `runtime/wheels`. On Windows, if the
-  plugin's data folder is too deep for the 260-character path limit, they go to `%LOCALAPPDATA%\ScholarForge\rt`;
+  plugin's data folder is too deep for the 260-character path limit, they go to `%LOCALAPPDATA%\ScholarForge\rt`.
+
+Once a license key is active, or when a book you already have is built:
+
 - Quarto from github.com/quarto-dev/quarto-cli, checked against its release checksums;
 - TinyTeX (LuaLaTeX), installed by Quarto from GitHub; LaTeX packages a book needs are fetched from CTAN
   mirrors during a PDF build;

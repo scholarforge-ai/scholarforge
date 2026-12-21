@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.0.3
+
+- A book you ask for before you have a license key is no longer refused with an error: the request is saved on
+  your computer, the assistant tells you how to subscribe, and the same book starts after the activation.
+- Quarto and TinyTeX are downloaded once a license key is active (or when a book you already have is built), not
+  on the first start. Trying the plugin takes much less time and disk space.
+- TikZ drawings are used only when LuaLaTeX is installed, so figures no longer fail while it is being downloaded.
+- Looking at several pages of a book at once no longer stops the plugin's server.
+- Checks of long sums and other numeric values take a fraction of a second instead of up to a minute.
+- If you ask for a printed book, the print edition is built from the start and the length is planned for the
+  printed page.
+- The font size of the print edition can be changed and is 10.5 pt for new books. Books you already have keep the
+  size they were made with.
+- Formula checks no longer fail on Windows when a check or its answer contains letters outside the Latin alphabet.
+- The command line needs a subscription for new writing, as the plugin does. Reading, building and exporting do not.
+
 ## 1.0.2
 
 - Windows: the first start no longer fails when the plugin's data folder is deeply nested (for example a long

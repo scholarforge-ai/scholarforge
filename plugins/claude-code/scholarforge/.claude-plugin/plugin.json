@@ -1,7 +1,7 @@
 {
   "name": "scholarforge",
   "displayName": "ScholarForge",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Autonomous scientific publishing: research plans, verified sources, machine-checked mathematics, figures and print-ready books (HTML, EPUB, PDF, PDF/X-4) built locally with Quarto and LuaLaTeX. Nothing to install by hand: on first start it downloads its own Python, libraries, Quarto and TinyTeX into your user profile (about 1 GB, checksum-verified).",
   "author": {
     "name": "ScholarForge"

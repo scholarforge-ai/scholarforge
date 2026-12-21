@@ -13,7 +13,7 @@ administrator rights and without changing PATH:
 1. a private Python (about 22-35 MB, checksum-verified) - before the server answers;
 2. ScholarForge and its Python libraries (about 300 MB) - a few minutes;
 3. Quarto (~140 MB) and TinyTeX/LuaLaTeX (several hundred MB), and epubcheck when Java 11+ is present -
-   in a separate background installer that keeps running after the session ends.
+   once a subscription is active, in a separate background installer that keeps running after the session ends.
 
 The server answers at once. While step 2 runs, a tool call can come back with "ScholarForge is still getting
 ready ... call the tool again in a minute": tell the user it is the one-time setup, wait about a minute and
@@ -23,7 +23,8 @@ installed waits for them.
 What to do:
 
 1. Call `diagnostics`. `tools_auto_install` shows the background installation (`running`, `current`, `done`,
-   `failed`, log file); `checks` show what is present.
+   `failed`, log file); `checks` show what is present. `waits_for_subscription` is no fault: Quarto and TinyTeX
+   are downloaded when a license key is activated.
 2. If a tool failed to install (usually no internet connection), it is retried on the next start. To retry
    now, tell the user what will be downloaded and its size, then call `install_tools` with the names and
    `confirm=true`.
@@ -39,11 +40,13 @@ The start-up log lines begin with `[scholarforge-bootstrap]` or `[scholarforge-l
 ## Subscription
 
 Writing and new projects need ScholarForge Pro ($20/month); opening, reading, building and exporting books
-the user already has never do. When a tool refuses with "ScholarForge Pro subscription required":
+the user already has never do. When a tool answers `waiting_for_subscription` or refuses with "ScholarForge Pro
+subscription required":
 
-1. Call `license_status`. Give the user its `subscribe_url` (the website shows the license key once after
-   the payment) and say that existing books stay readable and exportable.
-2. When the user gives you the key, call `activate_license` with it, then repeat the refused call.
+1. Pass on what the answer says: what is missing, the steps and their links (also in `license_status`, as
+   `to_start_writing`). The website shows the license key once, right after the payment.
+2. When the user gives you the key, call `activate_license` with it. If it returns a `waiting_request`, call
+   `create_project` with its arguments; otherwise repeat the call that was waiting.
 3. Lost key, cancellation or a changed card: `manage_url` (cancel or change the card with the license key)
    and `support_url`. A key can be active on up to 3 devices; `license_status` shows when it is paid until.
 
