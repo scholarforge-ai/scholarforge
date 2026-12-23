@@ -20,4 +20,6 @@ description: Verify the scientific content of a ScholarForge book — sources, c
   not supported by its source; unverified: no independent evidence (for example the source text was not
   retrievable); requires expert review: a check failed, the source is retracted, or the domain marks the claim as
   high-stakes (e.g. clinical statements).
+- The report also lists which theorems are proved in the text and which are not followed by a proof. Say so when you
+  explain unverified theorems: such a proof is for the reader to check, so the status stays *unverified*.
 - Never present unverified material as established. Your own re-reading is not independent verification.

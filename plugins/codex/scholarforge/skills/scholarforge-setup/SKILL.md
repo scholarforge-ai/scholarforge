@@ -52,8 +52,8 @@ license, books and settings stay, and the libraries of the version before are de
 
 ## Subscription
 
-Writing and new projects need ScholarForge Pro ($20/month); opening, reading, building and exporting books
-the user already has never do. When a tool answers `waiting_for_subscription` or refuses with "ScholarForge Pro
+Writing and new projects need ScholarForge Pro ($20 a month or $200 a year; $600 a year for a department of up to
+five teachers); opening, reading, building and exporting books the user already has never do. When a tool answers `waiting_for_subscription` or refuses with "ScholarForge Pro
 subscription required":
 
 1. Pass on what the answer says: what is missing, the steps and their links (also in `license_status`, as

@@ -1,6 +1,6 @@
 {
  "generated_by": "scripts/build_plugins.py --manifest",
- "server_version": "1.0.4",
+ "server_version": "1.1.0",
  "protocol": {
   "answers": {
    "2024-11-05": "2024-11-05",
@@ -30,7 +30,7 @@
      "description": "Local scientific publishing engine: research planning, verified sources, math checks, figures, Quarto/LaTeX typesetting.",
      "name": "scholarforge",
      "title": "ScholarForge",
-     "version": "1.0.4"
+     "version": "1.1.0"
     }
    },
    "tools": [
@@ -1279,7 +1279,7 @@
       "readOnlyHint": true,
       "title": "Preview a figure"
      },
-     "description": "Return the rendered PNG preview of a figure as an image, for visual checking.",
+     "description": "Return the rendered PNG preview of a figure as an image, for visual checking. Label 'cover': the front cover with its title and drawing.",
      "inputSchema": {
       "properties": {
        "project_id": {
@@ -1536,7 +1536,7 @@
       "readOnlyHint": false,
       "title": "Change print and build settings"
      },
-     "description": "Change print/build settings of a project: trim size, bleed, paper, colour mode, PDF/X, ICC profile, margins, font size, chapter_start (right: chapters open on a right-hand page; any: no blank pages; auto), cover colours and text, formats, compact_back_matter. Use this instead of layout commands in the text or editing the built files. Leaving out the verification appendix or the index, or a bleed under 3 mm, needs confirm=true after the user agreed; name every layout change to the user.",
+     "description": "Change print/build settings of a project: trim size, bleed, paper, colour mode, PDF/X, ICC profile, margins, font size, chapter_start (right: chapters open on a right-hand page; any: no blank pages; auto), cover (background, text_color and accent, which the title and the drawing follow; back_text), formats, compact_back_matter. redraw_cover: what the user wants on the front cover instead; it asks for a new drawing (call next_task). Use this instead of layout commands in the text or editing the built files. Leaving out the verification appendix or the index, or a bleed under 3 mm, needs confirm=true after the user agreed; name every layout change to the user.",
      "inputSchema": {
       "properties": {
        "project_id": {
@@ -1606,6 +1606,19 @@
         ],
         "default": null,
         "title": "Authors"
+       },
+       "redraw_cover": {
+        "anyOf": [
+         {
+          "maxLength": 1000,
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Redraw Cover"
        },
        "confirm": {
         "default": false,

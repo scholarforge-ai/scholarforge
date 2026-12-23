@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.1.0
+
+- New covers. Every new book gets a large title over a drawing of its own subject, computed like the figures inside:
+  the orbits of a pendulum, a distribution, the partial sums of a series. The assistant draws it once the text is
+  final, ScholarForge measures it, and a review looks at the result. The print edition and the EPUB have the same front.
+- Six colour schemes, chosen to look right on paper as well as on the screen. You can set your own colours or ask for
+  another picture in plain words ("make the cover white, with a lattice").
+- The back cover has a short text about the book for its readers. You can replace it or leave it out.
+- Titles in Cyrillic, Greek and other letters appear on the cover.
+- Books you have already begun keep their cover until you ask for a new one.
+- The HTML edition works when you open it from its folder with a double click: the list of sections beside the text is
+  there, and the search finds words. Until now both needed a web server.
+- Titles in German, French, Russian and other languages keep their own capitals in the list of references: "Grundbegriffe
+  der Wahrscheinlichkeitsrechnung", not "Grundbegriffe Der".
+- The verification report says which theorems are proved in the text. A proof in the text is not independent evidence,
+  so such a statement still counts as unverified.
+- ScholarForge Pro can be paid by the year ($200), and a department of up to five teachers can share one subscription
+  ($600 a year). The price by the month stays $20.
+- New logo.
+- The website has its own address, https://scholarforge.app, and so have letters to us: support@scholarforge.app. The
+  addresses before them still work.
+
 ## 1.0.4
 
 - An update no longer leaves the Python libraries of earlier versions on your disk (about 450 MB for each version).

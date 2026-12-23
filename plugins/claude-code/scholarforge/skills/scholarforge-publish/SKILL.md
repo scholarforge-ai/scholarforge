@@ -11,8 +11,15 @@ description: Build, export and preflight a ScholarForge book — HTML, EPUB 3, P
   printer), `color` (`bw` or `color`), `pdfx` (true), `icc_profile` (`auto` = FOGRA39 from TeX, or a file the
   printer supplied), `margins`, `font_size_pt` (10.5; the other PDF has `fontsize` in `build_settings`),
   `chapter_start` (`right`: chapters open on a right-hand page and blank pages are added; `any`: no blank pages;
-  `auto`: `any` for short books), `cover` (background, text_color, back_text…). Change layout only this way: never
-  write layout commands into the text and never edit the built files.
+  `auto`: `any` for short books), `cover` (see below). Change layout only this way: never write layout commands
+  into the text and never edit the built files.
+- The front cover has a large title over a drawing of the book's subject; the print edition and the EPUB share it.
+  Colours: `print_settings={"cover": {"background": "#000000", "text_color": "#FFFFFF", "accent": "#2F6BFF"}}`
+  (the next build draws the picture again in them). You write the text on the back cover with the drawing; the
+  user's own `back_text` replaces it (`""`: no text). Another picture: `configure_project(project_id,
+  redraw_cover="what the user wants")`, then `next_task`, then build again. Look at it with
+  `get_figure_preview(project_id, label="cover")`. Pass on the `cover_note` of `build_book` when there is one.
+  Books begun before version 1.1.0 keep their plain cover (`design: classic`) until the user asks for a new one.
 - `build_book(project_id, formats=[...])` rebuilds everything from the stored sources; it never asks you to rewrite
   text. Formats: html, epub, pdf, print, latex, quarto. It can take several minutes (LaTeX packages are installed
   automatically the first time).

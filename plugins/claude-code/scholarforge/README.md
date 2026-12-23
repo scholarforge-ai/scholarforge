@@ -8,7 +8,7 @@ book before you publish it.
 
 It runs as a local MCP server, so it works in Claude Code (in the terminal, the IDE extensions and the Code tab of the Claude desktop app), not in the claude.ai chat.
 
-Version 1.0.4. Website: https://scholarforge.scholarforge-ai.workers.dev.
+Version 1.1.0. Website: https://scholarforge.app.
 
 ## Install
 
@@ -40,11 +40,12 @@ libraries; those of the version before are deleted. Your license, your books and
 
 ## Subscription
 
-Writing and new projects need ScholarForge Pro ($20 a month, https://scholarforge.scholarforge-ai.workers.dev/pricing). Opening, reading, building and
-exporting books you already have never need a subscription. After the payment the website shows your license
+Writing and new projects need ScholarForge Pro: $20 a month, $200 a year, or $600 a year for a department of up to
+five teachers (https://scholarforge.app/pricing). Opening, reading, building and exporting books you already have never need a
+subscription. After the payment the website shows your license
 key once; give it to the assistant ("activate my ScholarForge license SFK-..."). A book you ask for before that
 is saved as a request on your computer and starts after the activation. Manage or cancel the subscription at
-https://scholarforge.scholarforge-ai.workers.dev/manage.
+https://scholarforge.app/manage.
 
 ## What the plugin runs, downloads and sends
 
@@ -69,7 +70,7 @@ While you work it connects to:
 
 - api.crossref.org, api.openalex.org, export.arxiv.org, api.semanticscholar.org and openlibrary.org, with
   bibliographic queries only (titles, authors, identifiers), to verify sources;
-- scholarforge-license.fly.dev, with your license key, a hashed device id and the app version, when you activate a key and
+- license.scholarforge.app, with your license key, a hashed device id and the app version, when you activate a key and
   from time to time to renew the subscription.
 
 Book text, sources and files stay on your computer, in `Documents/ScholarForge` unless you choose another folder.
@@ -80,6 +81,6 @@ One optional key, entered in the plugin's settings in Claude Code (`/plugin`), w
 
 ## Privacy, terms and support
 
-Privacy policy: https://scholarforge.scholarforge-ai.workers.dev/privacy. Terms: https://scholarforge.scholarforge-ai.workers.dev/terms ([LICENSE.md](LICENSE.md)). Refunds: https://scholarforge.scholarforge-ai.workers.dev/refunds.
-Support: https://scholarforge.scholarforge-ai.workers.dev/support or scholarforgesupport@gmail.com. ScholarForge is sold by Anna Chukhmara; payments are processed by Paddle, the
+Privacy policy: https://scholarforge.app/privacy. Terms: https://scholarforge.app/terms ([LICENSE.md](LICENSE.md)). Refunds: https://scholarforge.app/refunds.
+Support: https://scholarforge.app/support or support@scholarforge.app. ScholarForge is sold by Anna Chukhmara; payments are processed by Paddle, the
 merchant of record.

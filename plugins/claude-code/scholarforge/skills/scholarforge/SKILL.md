@@ -100,6 +100,9 @@ Repeat until `next_task` returns `ready_to_build`:
 
 Near the end you get a `write.preface` task: the preface for readers (who the book is for, what it covers,
 what to know beforehand, how to read it), not a summary of the plan. It is stored and reused by every build.
+Then comes `draw.cover`: one large drawing for the front cover, taken from the book's subject and computed like a
+figure. ScholarForge sets the title above it. A `review.cover` task looks at the result. When the user wants
+another cover, call `configure_project(project_id, redraw_cover="what they want")` and then `next_task`.
 
 Status values: `engine_busy` (call `next_task` again), `waiting_for_user` (an approval is needed — ask the user),
 `waiting_for_subscription` (see "Without a subscription"),
